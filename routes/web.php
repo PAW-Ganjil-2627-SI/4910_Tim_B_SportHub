@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AlatOlahragaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MemberController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -45,9 +46,12 @@ Route::middleware('auth')->group(function () {
         return view('placeholders.lapangan');
     })->name('lapangan.index');
 
-    Route::get('/member', function () {
-        return view('placeholders.member');
-    })->name('member.index');
+    // === MODUL INDIVIDU C: MANAJEMEN PELANGGAN & MEMBER ===
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('member', MemberController::class)->except(['index', 'show']);
+    });
+    Route::resource('member', MemberController::class)->only(['index', 'show']);
+    // === END MODUL INDIVIDU C: MANAJEMEN PELANGGAN & MEMBER ===
 
     Route::get('/instruktur', function () {
         return view('placeholders.instruktur');
