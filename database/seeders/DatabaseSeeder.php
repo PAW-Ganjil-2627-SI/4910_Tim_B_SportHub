@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
             AlatOlahragaSeeder::class,
             // LapanganSeeder::class,    // Modul Individu A (di-uncomment saat merge)
             // MemberSeeder::class,      // Modul Individu C (di-uncomment saat merge)
-            // InstrukturSeeder::class,  // Modul Individu D (di-uncomment saat merge)
+            InstrukturSeeder::class,  // Modul Individu D
         ]);
     }
 }

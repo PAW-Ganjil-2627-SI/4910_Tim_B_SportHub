@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AlatOlahragaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InstrukturController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -49,7 +50,6 @@ Route::middleware('auth')->group(function () {
         return view('placeholders.member');
     })->name('member.index');
 
-    Route::get('/instruktur', function () {
-        return view('placeholders.instruktur');
-    })->name('instruktur.index');
+    // === MODUL INDIVIDU D: INSTRUKTUR & COACH ===
+    Route::resource('instruktur', InstrukturController::class);
 });
