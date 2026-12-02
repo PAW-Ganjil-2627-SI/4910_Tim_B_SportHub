@@ -4,6 +4,7 @@ use App\Http\Controllers\AlatOlahragaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InstrukturController;
 use App\Http\Controllers\LapanganController;
+use App\Http\Controllers\MemberController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -52,9 +53,12 @@ Route::middleware('auth')->group(function () {
 
     // === ROUTE FALLBACK / PLACEHOLDER LINTAS MODUL (C, D) ===
 
-    Route::get('/member', function () {
-        return view('placeholders.member');
-    })->name('member.index');
+    // === MODUL INDIVIDU C: MANAJEMEN PELANGGAN & MEMBER ===
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('member', MemberController::class)->except(['index', 'show']);
+    });
+    Route::resource('member', MemberController::class)->only(['index', 'show']);
+    // === END MODUL INDIVIDU C: MANAJEMEN PELANGGAN & MEMBER ===
 
     // === MODUL INDIVIDU D: INSTRUKTUR & COACH ===
     Route::resource('instruktur', InstrukturController::class);
