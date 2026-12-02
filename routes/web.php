@@ -3,6 +3,7 @@
 use App\Http\Controllers\AlatOlahragaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InstrukturController;
+use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\MemberController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,10 +43,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/alat-olahraga/{id}', [AlatOlahragaController::class, 'show'])->name('alat-olahraga.show')->whereNumber('id');
     // === END MODUL INDIVIDU B: RENTAL ALAT OLAHRAGA ===
 
-    // === ROUTE FALLBACK / PLACEHOLDER LINTAS MODUL (A, C, D) ===
-    Route::get('/lapangan', function () {
-        return view('placeholders.lapangan');
-    })->name('lapangan.index');
+    // === MODUL INDIVIDU A: LAPANGAN & AREA ===
+    Route::resource('lapangan', LapanganController::class)->only(['index']);
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('lapangan', LapanganController::class)->except(['index', 'show']);
+    });
+    Route::resource('lapangan', LapanganController::class)->only(['show']);
+    // === END MODUL INDIVIDU A: LAPANGAN & AREA ===
+
+    // === ROUTE FALLBACK / PLACEHOLDER LINTAS MODUL (C, D) ===
 
     // === MODUL INDIVIDU C: MANAJEMEN PELANGGAN & MEMBER ===
     Route::middleware('role:admin')->group(function () {
