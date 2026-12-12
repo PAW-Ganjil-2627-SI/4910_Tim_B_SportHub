@@ -40,6 +40,53 @@ class AlatOlahragaTest extends TestCase
         $response->assertSee('Daftar Alat Olahraga');
     }
 
+    public function test_admin_sees_create_button_and_crud_actions_on_index(): void
+    {
+        $alat = AlatOlahraga::create([
+            'nama_alat'  => 'Raket Badminton Yonex',
+            'kategori'   => 'Bulu Tangkis',
+            'kondisi'    => 'Baik',
+            'tarif_sewa' => 25000,
+            'stok'       => 5,
+        ]);
+
+        $response = $this->actingAs($this->admin)->get(route('alat-olahraga.index'));
+        $response->assertStatus(200);
+        $response->assertSee('+ Tambah Alat');
+        $response->assertSee(route('alat-olahraga.create'));
+        $response->assertSee(route('alat-olahraga.show', $alat->id));
+        $response->assertSee(route('alat-olahraga.edit', $alat->id));
+        $response->assertSee(route('alat-olahraga.destroy', $alat->id));
+        $response->assertSee('name="_method" value="DELETE"', false);
+        $response->assertSee('title="Hapus Alat"', false);
+        $response->assertDontSee('Mode Penyewa (Akses Katalog)');
+    }
+
+    public function test_non_admin_does_not_see_create_or_mutation_buttons_on_index(): void
+    {
+        $alat = AlatOlahraga::create([
+            'nama_alat'  => 'Raket Badminton Yonex',
+            'kategori'   => 'Bulu Tangkis',
+            'kondisi'    => 'Baik',
+            'tarif_sewa' => 25000,
+            'stok'       => 5,
+        ]);
+
+        $memberUser = User::factory()->create(['role' => 'member']);
+
+        foreach ([$this->regularUser, $memberUser] as $user) {
+            $response = $this->actingAs($user)->get(route('alat-olahraga.index'));
+            $response->assertStatus(200);
+            $response->assertDontSee('+ Tambah Alat');
+            $response->assertDontSee(route('alat-olahraga.create'));
+            $response->assertSee('Mode Penyewa (Akses Katalog)');
+            $response->assertSee(route('alat-olahraga.show', $alat->id));
+            $response->assertDontSee(route('alat-olahraga.edit', $alat->id));
+            $response->assertDontSee('name="_method" value="DELETE"', false);
+            $response->assertDontSee('title="Hapus Alat"', false);
+        }
+    }
+
     public function test_regular_user_cannot_view_create_page(): void
     {
         $response = $this->actingAs($this->regularUser)->get(route('alat-olahraga.create'));
@@ -239,7 +286,7 @@ class AlatOlahragaTest extends TestCase
     {
         $responseLapangan = $this->actingAs($this->regularUser)->get('/lapangan');
         $responseLapangan->assertStatus(200);
-        $responseLapangan->assertSee('Manajemen Lapangan & Area');
+        $responseLapangan->assertSee('Manajemen Lapangan & Area', false);
 
         $responseMember = $this->actingAs($this->regularUser)->get('/member');
         $responseMember->assertStatus(200);
