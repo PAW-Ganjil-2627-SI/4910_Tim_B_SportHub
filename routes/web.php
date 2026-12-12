@@ -62,4 +62,10 @@ Route::middleware('auth')->group(function () {
 
     // === MODUL INDIVIDU D: INSTRUKTUR & COACH ===
     Route::resource('instruktur', InstrukturController::class);
+
+    // Endpoint API untuk praktikum deployment
+    Route::get('/api/alat-olahraga', function () {
+    return \App\Models\AlatOlahraga::all();
+
+    });
 });
