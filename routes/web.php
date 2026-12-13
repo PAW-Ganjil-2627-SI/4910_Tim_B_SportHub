@@ -68,4 +68,6 @@ Route::middleware('auth')->group(function () {
 Route::get('/api/alat-olahraga', function () {
     return response()->json(\App\Models\AlatOlahraga::all());
     });
-
+Route::get('/api/test-items', function () {
+    return \App\Models\Instruktur::all();
+});
