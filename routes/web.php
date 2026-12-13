@@ -60,7 +60,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('member', MemberController::class)->only(['index', 'show']);
     // === END MODUL INDIVIDU C: MANAJEMEN PELANGGAN & MEMBER ===
 
-    // === MODUL INDIVIDU D: INSTRUKTUR & COACH ===
+// === MODUL INDIVIDU D: INSTRUKTUR & COACH ===
     Route::resource('instruktur', InstrukturController::class);
 });
 Route::get('/api/lapangan', function () {
@@ -69,4 +69,12 @@ Route::get('/api/lapangan', function () {
         'modul' => 'Individu A - Lapangan & Area',
         'data' => \App\Models\Lapangan::all(),
     ]);
+});
+
+// Endpoint API untuk praktikum deployment (Publik tanpa login)
+Route::get('/api/alat-olahraga', function () {
+    return response()->json(\App\Models\AlatOlahraga::all());
+    });
+Route::get('/api/test-items', function () {
+    return \App\Models\Instruktur::all();
 });

@@ -99,7 +99,7 @@
 
         <!-- SECTION 2: Toolbar Filter (Soft Ice Blue Container #E6F2F8, rounded-xl) -->
         <div class="bg-[#E6F2F8] rounded-xl p-4 sm:p-5 border border-[#E2E8F0] shadow-sm flex flex-col gap-4">
-            <!-- Row 1: Search -->
+            <!-- Row 1: Search & Admin CTA Button -->
             <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
                 <div class="relative flex-1 max-w-xl">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#475569]">
@@ -117,9 +117,20 @@
                         <span class="material-symbols-outlined text-base">cancel</span>
                     </button>
                 </div>
+
+                <!-- Tombol Tambah: HANYA dirender jika role === 'admin' -->
+                @if(auth()->check() && auth()->user()->role === 'admin')
+                    <div class="flex items-center gap-2 shrink-0 self-end lg:self-auto">
+                        <a href="{{ route('alat-olahraga.create') }}"
+                           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#009B5D] hover:bg-[#007F4B] text-white font-bold text-xs shadow-sm transition-colors duration-150">
+                            <span class="material-symbols-outlined text-base">add</span>
+                            <span>+ Tambah Alat</span>
+                        </a>
+                    </div>
+                @endif
             </div>
 
-            <!-- Row 2: Filter Dropdowns & Admin CTA Button -->
+            <!-- Row 2: Filter Dropdowns & Role Status -->
             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-3 border-t border-[#E2E8F0]">
                 <div class="flex flex-wrap items-center gap-2">
                     <!-- Filter Kategori -->
@@ -157,20 +168,13 @@
                     </button>
                 </div>
 
-                <!-- Tombol Tambah: HANYA dirender jika auth()->user()->role === 'admin' -->
-                <div class="flex items-center gap-2 shrink-0 self-end md:self-auto">
-                    @if (auth()->user()?->role === 'member')
-                        <a href="{{ route('alat-olahraga.create') }}"
-                           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#009B5D] hover:bg-[#007F4B] text-white font-bold text-xs shadow-sm transition-colors duration-150">
-                            <span class="material-symbols-outlined text-base">add</span>
-                            <span>+ Tambah Alat</span>
-                        </a>
-                    @else
+                @if(!auth()->check() || auth()->user()->role !== 'admin')
+                    <div class="flex items-center gap-2 shrink-0 self-end md:self-auto">
                         <span class="text-xs text-[#475569] bg-white px-2.5 py-1.5 rounded-md border border-[#E2E8F0]">
                             Mode Penyewa (Akses Katalog)
                         </span>
-                    @endif
-                </div>
+                    </div>
+                @endif
             </div>
         </div>
 
@@ -306,7 +310,7 @@
                             <span>Detail</span>
                         </a>
 
-                        @if (auth()->user()?->role === 'admin')
+                        @if (auth()->check() && auth()->user()->role === 'admin')
                             <!-- Tombol Edit (Hanya Admin) -->
                             <a href="{{ route('alat-olahraga.edit', $item->id) }}"
                                class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition-colors duration-150 flex items-center justify-center"
@@ -335,7 +339,7 @@
                     <span class="material-symbols-outlined text-4xl text-slate-400 mb-2">inventory_2</span>
                     <h3 class="text-sm font-bold text-[#1E293B]">Belum Ada Data Alat Olahraga</h3>
                     <p class="text-xs text-[#475569] mt-1">Data peralatan inventaris masih kosong.</p>
-                    @if (auth()->user()?->role === 'member')
+                    @if (auth()->check() && auth()->user()->role === 'admin')
                         <a href="{{ route('alat-olahraga.create') }}"
                            class="mt-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#009B5D] hover:bg-[#007F4B] text-white text-xs font-bold transition-colors duration-150">
                             <span class="material-symbols-outlined text-sm">add</span>
@@ -405,7 +409,7 @@
                                             <span class="material-symbols-outlined text-sm">visibility</span>
                                         </a>
 
-                                        @if (auth()->user()?->role === 'member')
+                                        @if (auth()->check() && auth()->user()->role === 'admin')
                                             <a href="{{ route('alat-olahraga.edit', $item->id) }}"
                                                class="p-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-700 transition-colors duration-150 border border-amber-200"
                                                title="Edit Alat">
