@@ -167,6 +167,8 @@ class AlatOlahragaTest extends TestCase
         $response = $this->actingAs($this->admin)->get(route('alat-olahraga.edit', $alat->id));
         $response->assertStatus(200);
         $response->assertSee('Raket Badminton Yonex');
+        $response->assertSee('enctype="multipart/form-data"', false);
+        $response->assertSee('name="gambar"', false);
     }
 
     public function test_regular_user_cannot_update_alat_olahraga(): void

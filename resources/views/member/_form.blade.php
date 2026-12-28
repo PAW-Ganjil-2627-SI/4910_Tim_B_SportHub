@@ -1,10 +1,10 @@
 @php $member = $member ?? null; @endphp
 
-<div class="space-y-5">
+<div class="space-y-4">
     <!-- Input Nama Lengkap -->
     <div>
-        <label for="nama" class="block text-xs font-bold text-[#1E293B] mb-1.5 uppercase tracking-wider">
-            Nama Lengkap Pelanggan <span class="text-rose-500">*</span>
+        <label for="nama" class="block text-xs font-semibold text-[#1E293B] mb-1.5">
+            Nama Lengkap Pelanggan <span class="text-red-600" aria-hidden="true">*</span>
         </label>
         <input type="text"
                id="nama"
@@ -12,18 +12,18 @@
                value="{{ old('nama', $member?->nama) }}"
                placeholder="Contoh: Budi Santoso"
                required
-               class="w-full px-3.5 py-2.5 text-sm bg-white border @error('nama') border-rose-400 bg-rose-50/30 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#009B5D] focus:border-transparent transition">
+               @error('nama') aria-invalid="true" aria-describedby="nama-error" @enderror
+               class="w-full h-10 px-3 text-sm bg-[#F8FAFC] border @error('nama') border-red-400 ring-1 ring-red-400 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009B5D] transition-colors duration-150">
         @error('nama')
-            <p class="text-xs text-rose-500 mt-1 font-medium">{{ $message }}</p>
+            <p id="nama-error" class="text-xs text-red-600 mt-1 font-medium">{{ $message }}</p>
         @enderror
     </div>
 
     <!-- Grid 2 Kolom: Email & Nomor Telepon -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Input Email -->
         <div>
-            <label for="email" class="block text-xs font-bold text-[#1E293B] mb-1.5 uppercase tracking-wider">
-                Alamat Email <span class="text-rose-500">*</span>
+            <label for="email" class="block text-xs font-semibold text-[#1E293B] mb-1.5">
+                Alamat Email <span class="text-red-600" aria-hidden="true">*</span>
             </label>
             <input type="email"
                    id="email"
@@ -31,16 +31,16 @@
                    value="{{ old('email', $member?->email) }}"
                    placeholder="budi@example.com"
                    required
-                   class="w-full px-3.5 py-2.5 text-sm bg-white border @error('email') border-rose-400 bg-rose-50/30 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#009B5D] focus:border-transparent transition">
+                   @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
+                   class="w-full h-10 px-3 text-sm bg-[#F8FAFC] border @error('email') border-red-400 ring-1 ring-red-400 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009B5D] transition-colors duration-150">
             @error('email')
-                <p class="text-xs text-rose-500 mt-1 font-medium">{{ $message }}</p>
+                <p id="email-error" class="text-xs text-red-600 mt-1 font-medium">{{ $message }}</p>
             @enderror
         </div>
 
-        <!-- Input Nomor Telepon -->
         <div>
-            <label for="telepon" class="block text-xs font-bold text-[#1E293B] mb-1.5 uppercase tracking-wider">
-                Nomor Telepon / WhatsApp <span class="text-rose-500">*</span>
+            <label for="telepon" class="block text-xs font-semibold text-[#1E293B] mb-1.5">
+                Nomor Telepon / WhatsApp <span class="text-red-600" aria-hidden="true">*</span>
             </label>
             <input type="tel"
                    id="telepon"
@@ -48,47 +48,53 @@
                    value="{{ old('telepon', $member?->telepon) }}"
                    placeholder="08123456789"
                    required
-                   class="w-full px-3.5 py-2.5 text-sm bg-white border @error('telepon') border-rose-400 bg-rose-50/30 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#009B5D] focus:border-transparent transition">
+                   @error('telepon') aria-invalid="true" aria-describedby="telepon-error" @enderror
+                   class="w-full h-10 px-3 text-sm font-mono bg-[#F8FAFC] border @error('telepon') border-red-400 ring-1 ring-red-400 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009B5D] transition-colors duration-150">
             @error('telepon')
-                <p class="text-xs text-rose-500 mt-1 font-medium">{{ $message }}</p>
+                <p id="telepon-error" class="text-xs text-red-600 mt-1 font-medium">{{ $message }}</p>
             @enderror
         </div>
     </div>
 
     <!-- Input Level Member -->
     <div>
-        <label for="level_member" class="block text-xs font-bold text-[#1E293B] mb-1.5 uppercase tracking-wider">
-            Tingkatan Membership <span class="text-rose-500">*</span>
+        <label for="level_member" class="block text-xs font-semibold text-[#1E293B] mb-1.5">
+            Tingkatan Membership <span class="text-red-600" aria-hidden="true">*</span>
         </label>
-        <select id="level_member"
-                name="level_member"
-                required
-                class="w-full px-3.5 py-2.5 text-sm bg-white border @error('level_member') border-rose-400 bg-rose-50/30 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] focus:outline-none focus:ring-2 focus:ring-[#009B5D] focus:border-transparent transition cursor-pointer">
-            <option value="">Pilih Tingkatan Membership...</option>
-            @foreach (\App\Models\Member::LEVEL as $level)
-                <option value="{{ $level }}" @selected(old('level_member', $member?->level_member) === $level)>
-                    {{ $level }} Member
-                </option>
-            @endforeach
-        </select>
+        <div class="relative">
+            <select id="level_member"
+                    name="level_member"
+                    required
+                    @error('level_member') aria-invalid="true" aria-describedby="level_member-error" @enderror
+                    class="w-full h-10 pl-3 pr-8 text-sm bg-[#F8FAFC] border @error('level_member') border-red-400 ring-1 ring-red-400 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] appearance-none focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009B5D] transition-colors duration-150 cursor-pointer">
+                <option value="">Pilih Tingkatan Membership...</option>
+                @foreach (\App\Models\Member::LEVEL as $level)
+                    <option value="{{ $level }}" @selected(old('level_member', $member?->level_member) === $level)>
+                        {{ $level }} Member
+                    </option>
+                @endforeach
+            </select>
+            <span class="material-symbols-outlined text-base absolute right-2.5 top-2.5 pointer-events-none text-[#475569]" aria-hidden="true">expand_more</span>
+        </div>
         @error('level_member')
-            <p class="text-xs text-rose-500 mt-1 font-medium">{{ $message }}</p>
+            <p id="level_member-error" class="text-xs text-red-600 mt-1 font-medium">{{ $message }}</p>
         @enderror
     </div>
 
     <!-- Input Alamat Domisili -->
     <div>
-        <label for="alamat" class="block text-xs font-bold text-[#1E293B] mb-1.5 uppercase tracking-wider">
-            Alamat Domisili Lengkap <span class="text-rose-500">*</span>
+        <label for="alamat" class="block text-xs font-semibold text-[#1E293B] mb-1.5">
+            Alamat Domisili Lengkap <span class="text-red-600" aria-hidden="true">*</span>
         </label>
         <textarea id="alamat"
                   name="alamat"
                   rows="3"
                   placeholder="Masukkan jalan, nomor rumah, kelurahan/kecamatan, dan kota domisili..."
                   required
-                  class="w-full px-3.5 py-2.5 text-sm bg-white border @error('alamat') border-rose-400 bg-rose-50/30 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#009B5D] focus:border-transparent transition">{{ old('alamat', $member?->alamat) }}</textarea>
+                  @error('alamat') aria-invalid="true" aria-describedby="alamat-error" @enderror
+                  class="w-full px-3 py-2.5 text-sm bg-[#F8FAFC] border @error('alamat') border-red-400 ring-1 ring-red-400 @else border-[#E2E8F0] @enderror rounded-lg text-[#1E293B] placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009B5D] transition-colors duration-150">{{ old('alamat', $member?->alamat) }}</textarea>
         @error('alamat')
-            <p class="text-xs text-rose-500 mt-1 font-medium">{{ $message }}</p>
+            <p id="alamat-error" class="text-xs text-red-600 mt-1 font-medium">{{ $message }}</p>
         @enderror
     </div>
 </div>

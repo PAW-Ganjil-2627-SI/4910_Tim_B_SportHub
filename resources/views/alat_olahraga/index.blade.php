@@ -4,126 +4,103 @@
 
 @section('content')
 <div class="flex flex-col w-full pb-16">
-    <!-- SECTION 1: Top Summary Banner (Banner #65C14A ke #39A845, rounded-xl) -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-6">
-        <section class="relative w-full overflow-hidden bg-gradient-to-r from-[#65C14A] to-[#39A845] p-6 sm:p-8 rounded-xl text-white shadow-sm">
-            <div class="relative flex flex-col gap-6">
-                <!-- Header Banner (Bersih tanpa badge atau status box dekoratif) -->
-                <div class="flex flex-col gap-1">
-                    <span class="sr-only">Daftar Alat Olahraga</span>
-                    <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                        Inventaris &amp; Rental Peralatan Olahraga
-                    </h1>
-                    <p class="text-white/90 text-xs sm:text-sm max-w-2xl mt-0.5">
-                        SEMUA DATA ALAT ADA DISINI POKOKNYA, Lalu M Iffat Zarqaa 102022500174 hackthebox.com
-                    </p>
-                </div>
-
-                <!-- Dynamic Stats Calculation -->
-                @php
-                    $totalItem = $alatOlahraga->count();
-                    $totalUnit = $alatOlahraga->sum('stok');
-                    $totalKategori = $alatOlahraga->pluck('kategori')->filter()->unique()->count();
-
-                    // Unit tersedia (kondisi baik & stok > 0)
-                    $tersediaUnit = $alatOlahraga->filter(function($item) {
-                        $k = strtolower($item->kondisi);
-                        return !str_contains($k, 'rusak') && !str_contains($k, 'perbaikan') && $item->stok > 0;
-                    })->sum('stok');
-
-                    $persenTersedia = $totalUnit > 0 ? round(($tersediaUnit / $totalUnit) * 100, 1) : 0;
-                    $sedangDisewa = max(0, round($totalUnit * 0.25));
-                @endphp
-
-                <!-- 3 Stat Metric Cards (Proporsional 3 Kolom, tabular-nums) -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <!-- Card 1: Total Unit -->
-                    <div class="bg-white rounded-xl p-4 shadow-sm border border-[#E2E8F0] text-[#1E293B] flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <div class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-[#009B5D]">
-                                <span class="material-symbols-outlined text-xl">sports_tennis</span>
-                            </div>
-                            <span class="text-[11px] text-[#475569] font-bold px-2 py-0.5 rounded-md bg-slate-100">Venue</span>
-                        </div>
-                        <div class="mt-3">
-                            <span class="text-xs text-[#475569] block font-semibold">Total Item Inventaris</span>
-                            <span class="text-2xl font-extrabold text-[#1E293B] font-mono tabular-nums tracking-tight">{{ number_format($totalUnit) }} Unit</span>
-                            <div class="mt-1 flex items-center gap-1 text-[11px] text-[#475569]">
-                                <span class="material-symbols-outlined text-xs text-[#009B5D]">category</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2: Tersedia di Rak -->
-                    <div class="bg-white rounded-xl p-4 shadow-sm border border-[#E2E8F0] text-[#1E293B] flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <div class="w-9 h-9 rounded-lg bg-emerald-100 flex items-center justify-center text-[#007F4B]">
-                                <span class="material-symbols-outlined text-xl">verified</span>
-                            </div>
-                            <span class="text-[11px] font-bold text-[#007F4B] px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 font-mono tabular-nums">{{ $persenTersedia }}%</span>
-                        </div>
-                        <div class="mt-3">
-                            <span class="text-xs text-[#475569] block font-semibold">Tersedia di Rak</span>
-                            <span class="text-2xl font-extrabold text-[#009B5D] font-mono tabular-nums tracking-tight">{{ number_format($tersediaUnit) }} Unit</span>
-                            <div class="mt-1 flex items-center gap-1 text-[11px] text-[#475569]">
-                                <span class="material-symbols-outlined text-xs text-[#39A845]">check_circle</span>
-                                <span>Siap digunakan di lapangan</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: Sedang Disewa -->
-                    <div class="bg-white rounded-xl p-4 shadow-sm border border-[#E2E8F0] text-[#1E293B] flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <div class="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-[#0C2340]">
-                                <span class="material-symbols-outlined text-xl">schedule</span>
-                            </div>
-                            <span class="text-[11px] text-[#0C2340] font-bold px-2 py-0.5 rounded-md bg-slate-100">Sirkulasi</span>
-                        </div>
-                        <div class="mt-3">
-                            <span class="text-xs text-[#475569] block font-semibold">Sedang Disewa</span>
-                            <span class="text-2xl font-extrabold text-[#0C2340] font-mono tabular-nums tracking-tight">{{ number_format($sedangDisewa) }} Unit</span>
-                            <div class="mt-1 flex items-center gap-1 text-[11px] text-[#475569]">
-                                <span class="material-symbols-outlined text-xs text-[#0C2340]">sports_score</span>
-                                <span>AKTIP BUN</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- SECTION 1: Flat Header & Simple Metric Bar -->
+    <header class="w-full bg-white border-b border-[#E2E8F0]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col gap-1">
+                <span class="sr-only">Daftar Alat Olahraga</span>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-[#0C2340] tracking-tight">
+                    Inventaris &amp; Rental Peralatan Olahraga
+                </h1>
+                <p class="text-xs sm:text-sm text-[#475569] max-w-2xl">
+                    Kelola ketersediaan raket, bola, pelindung, dan perlengkapan olahraga untuk penyewa dan operasional venue.
+                </p>
             </div>
-        </section>
-    </div>
+
+            <!-- Dynamic Stats Calculation -->
+            @php
+                $totalItem = $alatOlahraga->count();
+                $totalUnit = $alatOlahraga->sum('stok');
+                $totalKategori = $alatOlahraga->pluck('kategori')->filter()->unique()->count();
+
+                // Unit tersedia (kondisi baik & stok > 0)
+                $tersediaUnit = $alatOlahraga->filter(function($item) {
+                    $k = strtolower($item->kondisi);
+                    return !str_contains($k, 'rusak') && !str_contains($k, 'perbaikan') && $item->stok > 0;
+                })->sum('stok');
+
+                $persenTersedia = $totalUnit > 0 ? round(($tersediaUnit / $totalUnit) * 100, 1) : 0;
+
+                // Item yang stoknya kosong atau memerlukan perbaikan
+                $perluPerhatianItem = $alatOlahraga->filter(function($item) {
+                    $k = strtolower($item->kondisi);
+                    return str_contains($k, 'rusak') || str_contains($k, 'perbaikan') || $item->stok <= 0;
+                })->count();
+            @endphp
+
+            <!-- Simple Metric Bar -->
+            <dl class="mt-5 pt-4 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 sm:divide-x sm:divide-[#E2E8F0]">
+                <div class="sm:pr-6 flex flex-col gap-0.5">
+                    <dt class="text-xs font-semibold text-[#475569]">Total Item Inventaris</dt>
+                    <dd class="text-xl sm:text-2xl font-extrabold text-[#0C2340] font-mono tabular-nums tracking-tight">
+                        {{ number_format($totalUnit) }} Unit
+                    </dd>
+                    <dd class="text-xs text-[#475569]">{{ $totalKategori }} kategori, {{ $totalItem }} model</dd>
+                </div>
+
+                <div class="sm:px-6 flex flex-col gap-0.5">
+                    <dt class="text-xs font-semibold text-[#475569] flex items-center gap-2">
+                        <span>Tersedia di Rak</span>
+                        <span class="text-[11px] font-bold text-[#007F4B] px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 font-mono tabular-nums">{{ $persenTersedia }}%</span>
+                    </dt>
+                    <dd class="text-xl sm:text-2xl font-extrabold text-[#007F4B] font-mono tabular-nums tracking-tight">
+                        {{ number_format($tersediaUnit) }} Unit
+                    </dd>
+                    <dd class="text-xs text-[#475569]">Siap digunakan di lapangan</dd>
+                </div>
+
+                <div class="sm:pl-6 flex flex-col gap-0.5">
+                    <dt class="text-xs font-semibold text-[#475569]">Perlu Perhatian</dt>
+                    <dd class="text-xl sm:text-2xl font-extrabold text-[#0C2340] font-mono tabular-nums tracking-tight">
+                        {{ number_format($perluPerhatianItem) }} Model
+                    </dd>
+                    <dd class="text-xs text-[#475569]">Stok habis atau perlu servis</dd>
+                </div>
+            </dl>
+        </div>
+    </header>
 
     <!-- CONTENT CONTAINER -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-6 flex flex-col gap-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-5 flex flex-col gap-5">
 
-        <!-- SECTION 2: Toolbar Filter (Soft Ice Blue Container #E6F2F8, rounded-xl) -->
-        <div class="bg-[#E6F2F8] rounded-xl p-4 sm:p-5 border border-[#E2E8F0] shadow-sm flex flex-col gap-4">
+        <!-- SECTION 2: Compact Search & Filter Bar -->
+        <div class="flex flex-col gap-3 pb-4 border-b border-[#E2E8F0]">
             <!-- Row 1: Search & Admin CTA Button -->
-            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div class="relative flex-1 max-w-xl">
+                    <label for="equipmentSearchInput" class="sr-only">Cari nama alat, SKU, kategori, atau kondisi</label>
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#475569]">
-                        <span class="material-symbols-outlined text-lg">search</span>
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">search</span>
                     </div>
                     <input type="text"
                            id="equipmentSearchInput"
-                           class="w-full h-10 pl-9 pr-8 rounded-lg bg-white text-[#1E293B] text-xs placeholder:text-[#475569]/70 border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#009B5D] transition-colors duration-150"
+                           class="w-full h-10 pl-9 pr-10 rounded-lg bg-white text-[#1E293B] text-sm sm:text-xs placeholder:text-[#475569] border border-[#CBD5E1] focus:outline-none focus:ring-2 focus:ring-[#009B5D] transition-colors duration-150"
                            placeholder="Cari nama alat, SKU, kategori, atau kondisi..."
                            autocomplete="off">
                     <button type="button"
                             id="clearSearchBtn"
-                            class="absolute inset-y-0 right-0 pr-3 flex items-center text-[#475569] hover:text-[#1E293B] hidden"
+                            aria-label="Hapus kata kunci pencarian"
+                            class="absolute inset-y-0 right-0 px-2.5 flex items-center justify-center text-[#475569] hover:text-[#1E293B] hidden"
                             title="Hapus pencarian">
-                        <span class="material-symbols-outlined text-base">cancel</span>
+                        <span class="material-symbols-outlined text-base" aria-hidden="true">cancel</span>
                     </button>
                 </div>
 
                 <!-- Tombol Tambah: HANYA dirender jika role === 'admin' -->
                 @if(auth()->check() && auth()->user()->role === 'admin')
-                    <div class="flex items-center gap-2 shrink-0 self-end lg:self-auto">
+                    <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
                         <a href="{{ route('alat-olahraga.create') }}"
-                           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#009B5D] hover:bg-[#007F4B] text-white font-bold text-xs shadow-sm transition-colors duration-150">
-                            <span class="material-symbols-outlined text-base">add</span>
+                           class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-lg bg-[#007F4B] hover:bg-[#00663C] text-white font-bold text-xs shadow-sm transition-colors duration-150">
                             <span>+ Tambah Alat</span>
                         </a>
                     </div>
@@ -131,24 +108,26 @@
             </div>
 
             <!-- Row 2: Filter Dropdowns & Role Status -->
-            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-3 border-t border-[#E2E8F0]">
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
                 <div class="flex flex-wrap items-center gap-2">
                     <!-- Filter Kategori -->
                     <div class="relative">
+                        <label for="categoryFilter" class="sr-only">Filter berdasarkan kategori</label>
                         <select id="categoryFilter"
-                                class="h-9 pl-3 pr-8 rounded-lg bg-white text-xs font-semibold text-[#1E293B] border border-[#E2E8F0] appearance-none focus:outline-none focus:ring-2 focus:ring-[#009B5D] cursor-pointer transition-colors duration-150">
+                                class="h-9 pl-3 pr-8 rounded-lg bg-white text-xs font-semibold text-[#1E293B] border border-[#CBD5E1] appearance-none focus:outline-none focus:ring-2 focus:ring-[#009B5D] cursor-pointer transition-colors duration-150">
                             <option value="">Semua Kategori</option>
                             @foreach ($alatOlahraga->pluck('kategori')->filter()->unique() as $kat)
                                 <option value="{{ $kat }}">{{ $kat }}</option>
                             @endforeach
                         </select>
-                        <span class="material-symbols-outlined text-base absolute right-2.5 top-2 pointer-events-none text-[#475569]">expand_more</span>
+                        <span class="material-symbols-outlined text-base absolute right-2.5 top-2 pointer-events-none text-[#475569]" aria-hidden="true">expand_more</span>
                     </div>
 
                     <!-- Filter Kondisi -->
                     <div class="relative">
+                        <label for="conditionFilter" class="sr-only">Filter berdasarkan kondisi</label>
                         <select id="conditionFilter"
-                                class="h-9 pl-3 pr-8 rounded-lg bg-white text-xs font-semibold text-[#1E293B] border border-[#E2E8F0] appearance-none focus:outline-none focus:ring-2 focus:ring-[#009B5D] cursor-pointer transition-colors duration-150">
+                                class="h-9 pl-3 pr-8 rounded-lg bg-white text-xs font-semibold text-[#1E293B] border border-[#CBD5E1] appearance-none focus:outline-none focus:ring-2 focus:ring-[#009B5D] cursor-pointer transition-colors duration-150">
                             <option value="">Semua Kondisi</option>
                             <option value="Baru">Baru</option>
                             <option value="Sangat Baik">Sangat Baik</option>
@@ -156,21 +135,20 @@
                             <option value="Cukup">Cukup</option>
                             <option value="Perlu Perbaikan">Perlu Perbaikan</option>
                         </select>
-                        <span class="material-symbols-outlined text-base absolute right-2.5 top-2 pointer-events-none text-[#475569]">expand_more</span>
+                        <span class="material-symbols-outlined text-base absolute right-2.5 top-2 pointer-events-none text-[#475569]" aria-hidden="true">expand_more</span>
                     </div>
 
                     <!-- Reset Button -->
-                    <button type="button"
-                            id="resetFilterBtn"
-                            class="h-9 px-3 rounded-lg bg-white hover:bg-slate-50 text-xs font-semibold text-[#475569] border border-[#E2E8F0] transition-colors duration-150 flex items-center gap-1">
-                        <span class="material-symbols-outlined text-sm">restart_alt</span>
+                    {{-- unslop-anything-ignore icon-tile --}}
+                    <button type="button" id="resetFilterBtn" class="h-9 px-3 rounded-lg bg-white hover:bg-slate-50 text-xs font-semibold text-[#475569] border border-[#CBD5E1] transition-colors duration-150 flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm" aria-hidden="true">restart_alt</span>
                         <span>Reset</span>
                     </button>
                 </div>
 
                 @if(!auth()->check() || auth()->user()->role !== 'admin')
                     <div class="flex items-center gap-2 shrink-0 self-end md:self-auto">
-                        <span class="text-xs text-[#475569] bg-white px-2.5 py-1.5 rounded-md border border-[#E2E8F0]">
+                        <span class="text-xs font-medium text-[#475569] bg-slate-100 px-2.5 py-1 rounded-md border border-[#E2E8F0]">
                             Mode Penyewa (Akses Katalog)
                         </span>
                     </div>
@@ -181,47 +159,52 @@
         <!-- SECTION 3: Switcher & Header Controls -->
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <!-- View Switcher -->
-            <div class="flex items-center gap-1 bg-[#F1F5F9] p-1 rounded-lg border border-[#E2E8F0]">
+            <div class="flex items-center gap-1 bg-[#F1F5F9] p-1 rounded-lg border border-[#E2E8F0]" role="group" aria-label="Pilih tampilan daftar alat">
                 <button type="button"
                         id="viewGridBtn"
-                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#009B5D] text-xs font-bold shadow-sm transition-colors duration-150">
-                    <span class="material-symbols-outlined text-base">grid_view</span>
+                        aria-pressed="true"
+                        class="flex items-center gap-1.5 min-h-8 px-3 py-1.5 rounded-lg bg-white text-[#007F4B] text-xs font-bold shadow-sm transition-colors duration-150">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">grid_view</span>
                     <span>Tampilan Kartu</span>
                 </button>
                 <button type="button"
                         id="viewTableBtn"
-                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[#475569] text-xs font-semibold hover:text-[#1E293B] transition-colors duration-150">
-                    <span class="material-symbols-outlined text-base">table_rows</span>
+                        aria-pressed="false"
+                        class="flex items-center gap-1.5 min-h-8 px-3 py-1.5 rounded-lg text-[#475569] text-xs font-semibold hover:text-[#1E293B] transition-colors duration-150">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">table_rows</span>
                     <span>Tampilan Tabel</span>
                 </button>
             </div>
 
             <!-- Sorting & Counter -->
             <div class="flex items-center gap-3 self-end sm:self-auto">
-                <span class="text-xs text-[#475569] hidden md:inline">
+                <span class="sr-only md:not-sr-only md:text-xs md:text-[#475569]" aria-live="polite">
                     Menampilkan <strong id="displayedCount" class="text-[#1E293B] font-mono tabular-nums">{{ $alatOlahraga->count() }}</strong> alat
                 </span>
                 <div class="relative">
+                    <label for="sortSelect" class="sr-only">Urutkan daftar alat</label>
                     <select id="sortSelect"
-                            class="h-8 pl-2.5 pr-7 rounded-lg bg-white text-xs font-semibold text-[#1E293B] border border-[#E2E8F0] appearance-none focus:outline-none cursor-pointer">
+                            class="h-8 pl-2.5 pr-7 rounded-lg bg-white text-xs font-semibold text-[#1E293B] border border-[#CBD5E1] appearance-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009B5D] cursor-pointer">
                         <option value="name_asc">Nama (A - Z)</option>
                         <option value="name_desc">Nama (Z - A)</option>
                         <option value="stock_desc">Stok Terbanyak</option>
                         <option value="price_asc">Tarif Termurah</option>
                         <option value="price_desc">Tarif Termahal</option>
                     </select>
-                    <span class="material-symbols-outlined text-sm absolute right-2 top-2 pointer-events-none text-[#475569]">expand_more</span>
+                    <span class="material-symbols-outlined text-sm absolute right-2 top-2 pointer-events-none text-[#475569]" aria-hidden="true">expand_more</span>
                 </div>
             </div>
         </div>
 
         <!-- SECTION 4: GRID VIEW (Default Active) -->
+        <h2 class="sr-only">Katalog Alat Olahraga</h2>
         <div id="gridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             @forelse ($alatOlahraga as $item)
                 @php
                     $kLower = strtolower($item->kondisi);
-                    $isAvailable = $item->stok > 3 && !str_contains($kLower, 'rusak');
-                    $isLowStock = $item->stok > 0 && $item->stok <= 3 && !str_contains($kLower, 'rusak');
+                    $needsService = str_contains($kLower, 'rusak') || str_contains($kLower, 'perbaikan');
+                    $isAvailable = $item->stok > 3 && !$needsService;
+                    $isLowStock = $item->stok > 0 && $item->stok <= 3 && !$needsService;
 
                     $imgUrl = null;
                     if ($item->gambar) {
@@ -231,118 +214,123 @@
                     }
                 @endphp
 
-                <div class="equipment-card bg-white rounded-xl shadow-sm hover:shadow-md border border-[#E2E8F0] transition-shadow duration-150 flex flex-col justify-between overflow-hidden"
-                     data-name="{{ strtolower($item->nama_alat) }}"
-                     data-sku="spt-{{ str_pad($item->id, 3, '0', STR_PAD_LEFT) }}"
-                     data-category="{{ $item->kategori }}"
-                     data-condition="{{ $item->kondisi }}"
-                     data-price="{{ $item->tarif_sewa }}"
-                     data-stock="{{ $item->stok }}">
+                <article class="equipment-card bg-white rounded-xl border border-[#E2E8F0] hover:border-[#009B5D]/60 transition-colors duration-150 flex flex-col justify-between overflow-hidden"
+                         data-name="{{ strtolower($item->nama_alat) }}"
+                         data-sku="spt-{{ str_pad($item->id, 3, '0', STR_PAD_LEFT) }}"
+                         data-category="{{ $item->kategori }}"
+                         data-condition="{{ $item->kondisi }}"
+                         data-price="{{ $item->tarif_sewa }}"
+                         data-stock="{{ $item->stok }}">
 
-                    <div>
-                        <!-- Product Image Header (h-44 w-full object-cover, fallback ke inisial/SKU bersih) -->
-                        <div class="relative h-44 w-full bg-[#F8FAFC] border-b border-[#E2E8F0] overflow-hidden flex items-center justify-center">
+                    <div class="flex flex-col flex-1">
+                        <!-- Product Image Header (fallback SKU di bawah img; onerror menghapus img rusak tanpa bertumpuk) -->
+                        <div class="relative h-40 w-full bg-[#F1F5F9] border-b border-[#E2E8F0] overflow-hidden flex items-center justify-center">
+                            <div class="w-full h-full flex flex-col items-center justify-center px-3 text-center text-[#475569]">
+                                <span class="font-mono tabular-nums text-xs font-bold text-[#0C2340]">SPT-{{ str_pad($item->id, 3, '0', STR_PAD_LEFT) }}</span>
+                                <span class="text-[11px] text-[#475569] font-medium mt-0.5 break-words">{{ $item->kategori }}</span>
+                            </div>
                             @if ($imgUrl)
                                 <img src="{{ $imgUrl }}"
                                      alt="{{ $item->nama_alat }}"
-                                     class="h-44 w-full object-cover">
-                            @else
-                                <div class="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-[#475569]">
-                                    <span class="font-mono tabular-nums text-xs font-bold text-slate-500">SPT-{{ str_pad($item->id, 3, '0', STR_PAD_LEFT) }}</span>
-                                    <span class="text-[11px] text-slate-400 font-medium mt-0.5">{{ $item->kategori }}</span>
-                                </div>
+                                     width="400"
+                                     height="160"
+                                     loading="lazy"
+                                     decoding="async"
+                                     onerror="this.remove()"
+                                     class="absolute inset-0 h-full w-full object-cover bg-[#F1F5F9]">
                             @endif
+                        </div>
 
-                            <!-- Status Badge (rounded-md) -->
-                            <div class="absolute top-2.5 left-2.5">
+                        <!-- Card Content -->
+                        <div class="p-4 flex flex-col flex-1 gap-2">
+                            <div class="flex items-start justify-between gap-2 text-xs">
+                                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                                    <span class="font-mono tabular-nums text-[11px] font-semibold text-[#475569]">SPT-{{ str_pad($item->id, 3, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#F1F5F9] text-[#0C2340] text-[11px] font-medium break-words">
+                                        {{ $item->kategori }}
+                                    </span>
+                                </div>
+
                                 @if ($isAvailable)
-                                    <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-[#007F4B] text-[11px] font-bold border border-emerald-200 shadow-sm">
-                                     READYBOSQ
+                                    <span class="shrink-0 px-2 py-0.5 rounded bg-emerald-50 text-[#007F4B] text-[11px] font-bold border border-emerald-200">
+                                        Tersedia
                                     </span>
                                 @elseif ($isLowStock)
-                                    <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-bold border border-amber-200 shadow-sm">
+                                    <span class="shrink-0 px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[11px] font-bold border border-amber-200">
                                         Stok Menipis
                                     </span>
                                 @else
-                                    <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-600 text-[11px] font-bold border border-red-200 shadow-sm">
-                                        {{ str_contains($kLower, 'rusak') ? 'Perlu Servis' : 'Habis' }}
+                                    <span class="shrink-0 px-2 py-0.5 rounded bg-red-50 text-red-700 text-[11px] font-bold border border-red-200">
+                                        {{ $needsService ? 'Perlu Servis' : 'Habis' }}
                                     </span>
                                 @endif
                             </div>
 
-                            <!-- Placement Info -->
-                          
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="p-4 flex flex-col gap-2">
-                            <div class="flex items-center justify-between text-[#475569] text-xs">
-                                <span class="font-mono tabular-nums text-[11px] font-semibold text-slate-500">SKU: SPT-{{ str_pad($item->id, 3, '0', STR_PAD_LEFT) }}</span>
-                                <span class="px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#1E293B] text-[11px] font-medium">
-                                    {{ $item->kategori }}
-                                </span>
-                            </div>
-
-                            <h3 class="text-sm font-bold text-[#1E293B] line-clamp-1" title="{{ $item->nama_alat }}">
+                            <h3 class="text-sm font-bold text-[#0C2340] leading-snug break-words">
                                 {{ $item->nama_alat }}
                             </h3>
 
-                            <div class="flex items-baseline gap-1 mt-0.5">
-                                <span class="text-base font-bold text-[#009B5D] font-mono tabular-nums">
-                                    Rp {{ number_format($item->tarif_sewa, 0, ',', '.') }}
-                                </span>
-                                <span class="text-xs text-[#475569]">/ hari</span>
-                            </div>
+                            <div class="mt-auto pt-2 flex flex-col gap-2">
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-base font-bold text-[#007F4B] font-mono tabular-nums">
+                                        Rp {{ number_format($item->tarif_sewa, 0, ',', '.') }}
+                                    </span>
+                                    <span class="text-xs text-[#475569]">/ hari</span>
+                                </div>
 
-                            <div class="mt-2 pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-xs text-[#475569]">
-                                <span>Stok: <strong class="text-[#1E293B] font-mono tabular-nums">{{ $item->stok }}</strong> Unit</span>
-                                <span class="text-[11px]">{{ $item->kondisi }}</span>
+                                <div class="pt-2 border-t border-[#F1F5F9] flex items-center justify-between gap-2 flex-wrap text-xs text-[#475569]">
+                                    <span>Stok: <strong class="text-[#0C2340] font-mono tabular-nums">{{ $item->stok }}</strong> Unit</span>
+                                    <span class="text-[11px] font-medium">{{ $item->kondisi }}</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Footer Actions: Role-based rendering -->
-                    <div class="p-4 pt-0 flex items-center gap-1.5 mt-2">
+                    <div class="px-4 pb-4 pt-0 flex items-center gap-1.5">
                         <!-- Tombol Detail (Untuk semua role) -->
                         <a href="{{ route('alat-olahraga.show', $item->id) }}"
-                           class="flex-1 py-1.5 px-3 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#1E293B] border border-[#E2E8F0] text-xs font-semibold text-center transition-colors duration-150 flex items-center justify-center gap-1">
-                            <span class="material-symbols-outlined text-sm">visibility</span>
+                           aria-label="Detail {{ $item->nama_alat }}"
+                           class="flex-1 min-h-9 py-1.5 px-3 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#0C2340] border border-[#E2E8F0] text-xs font-semibold text-center transition-colors duration-150 flex items-center justify-center gap-1">
+                            <span class="material-symbols-outlined text-sm" aria-hidden="true">visibility</span>
                             <span>Detail</span>
                         </a>
 
                         @if (auth()->check() && auth()->user()->role === 'admin')
                             <!-- Tombol Edit (Hanya Admin) -->
                             <a href="{{ route('alat-olahraga.edit', $item->id) }}"
-                               class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition-colors duration-150 flex items-center justify-center"
+                               aria-label="Edit {{ $item->nama_alat }}"
+                               class="min-w-9 min-h-9 p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-colors duration-150 flex items-center justify-center"
                                title="Edit Alat">
-                                <span class="material-symbols-outlined text-base">edit</span>
+                                <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
                             </a>
 
                             <!-- Tombol Hapus (Hanya Admin) -->
                             <form action="{{ route('alat-olahraga.destroy', $item->id) }}"
                                   method="POST"
                                   class="inline m-0"
-                                  onsubmit="return confirm('Hapus alat olahraga &quot;{{ $item->nama_alat }}&quot;?');">
+                                  data-confirm="Hapus alat olahraga &quot;{{ $item->nama_alat }}&quot;?"
+                                  onsubmit="return confirm(this.dataset.confirm);">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"
-                                        class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 transition-colors duration-150 flex items-center justify-center"
+                                        aria-label="Hapus {{ $item->nama_alat }}"
+                                        class="min-w-9 min-h-9 p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition-colors duration-150 flex items-center justify-center"
                                         title="Hapus Alat">
-                                    <span class="material-symbols-outlined text-base">delete</span>
+                                    <span class="material-symbols-outlined text-base" aria-hidden="true">delete</span>
                                 </button>
                             </form>
                         @endif
                     </div>
-                </div>
+                </article>
             @empty
-                <div class="col-span-full py-12 text-center bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
-                    <span class="material-symbols-outlined text-4xl text-slate-400 mb-2">inventory_2</span>
-                    <h3 class="text-sm font-bold text-[#1E293B]">Belum Ada Data Alat Olahraga</h3>
+                <div class="col-span-full py-12 text-center bg-white rounded-xl border border-[#E2E8F0] p-6">
+                    <span class="material-symbols-outlined text-4xl text-slate-500 mb-2" aria-hidden="true">inventory_2</span>
+                    <h3 class="text-sm font-bold text-[#0C2340]">Belum Ada Data Alat Olahraga</h3>
                     <p class="text-xs text-[#475569] mt-1">Data peralatan inventaris masih kosong.</p>
                     @if (auth()->check() && auth()->user()->role === 'admin')
                         <a href="{{ route('alat-olahraga.create') }}"
-                           class="mt-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#009B5D] hover:bg-[#007F4B] text-white text-xs font-bold transition-colors duration-150">
-                            <span class="material-symbols-outlined text-sm">add</span>
+                           class="mt-3 inline-flex items-center gap-1 min-h-9 px-3.5 py-2 rounded-lg bg-[#007F4B] hover:bg-[#00663C] text-white text-xs font-bold transition-colors duration-150">
                             <span>+ Tambah Alat Sekarang</span>
                         </a>
                     @endif
@@ -355,14 +343,14 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] font-bold uppercase tracking-wider text-[11px]">
-                            <th class="py-3 px-4 text-center w-12">#</th>
-                            <th class="py-3 px-4">Nama Alat &amp; SKU</th>
-                            <th class="py-3 px-4">Kategori</th>
-                            <th class="py-3 px-4">Kondisi</th>
-                            <th class="py-3 px-4">Tarif Sewa</th>
-                            <th class="py-3 px-4 text-center">Stok</th>
-                            <th class="py-3 px-4 text-center w-28">Aksi</th>
+                        <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] font-semibold text-xs">
+                            <th scope="col" class="py-3 px-4 text-center w-12">#</th>
+                            <th scope="col" class="py-3 px-4">Nama Alat &amp; SKU</th>
+                            <th scope="col" class="py-3 px-4">Kategori</th>
+                            <th scope="col" class="py-3 px-4">Kondisi</th>
+                            <th scope="col" class="py-3 px-4">Tarif Sewa</th>
+                            <th scope="col" class="py-3 px-4 text-center">Stok</th>
+                            <th scope="col" class="py-3 px-4 text-center w-32">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-[#E2E8F0] text-[#1E293B]">
@@ -393,7 +381,7 @@
                                     </span>
                                 </td>
                                 <td class="py-3 px-4 font-mono tabular-nums">
-                                    <span class="font-bold text-[#009B5D]">
+                                    <span class="font-bold text-[#007F4B]">
                                         Rp {{ number_format($item->tarif_sewa, 0, ',', '.') }}
                                     </span>
                                     <span class="text-[11px] text-[#475569]">/ hari</span>
@@ -404,28 +392,32 @@
                                 <td class="py-3 px-4 text-center">
                                     <div class="inline-flex items-center gap-1">
                                         <a href="{{ route('alat-olahraga.show', $item->id) }}"
-                                           class="p-1 rounded-md bg-slate-100 hover:bg-slate-200 text-[#475569] transition-colors duration-150"
+                                           aria-label="Detail {{ $item->nama_alat }}"
+                                           class="inline-flex items-center justify-center min-w-8 min-h-8 p-1.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[#475569] transition-colors duration-150"
                                            title="Detail Alat">
-                                            <span class="material-symbols-outlined text-sm">visibility</span>
+                                            <span class="material-symbols-outlined text-sm" aria-hidden="true">visibility</span>
                                         </a>
 
                                         @if (auth()->check() && auth()->user()->role === 'admin')
                                             <a href="{{ route('alat-olahraga.edit', $item->id) }}"
-                                               class="p-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-700 transition-colors duration-150 border border-amber-200"
+                                               aria-label="Edit {{ $item->nama_alat }}"
+                                               class="inline-flex items-center justify-center min-w-8 min-h-8 p-1.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-700 transition-colors duration-150 border border-amber-200"
                                                title="Edit Alat">
-                                                <span class="material-symbols-outlined text-sm">edit</span>
+                                                <span class="material-symbols-outlined text-sm" aria-hidden="true">edit</span>
                                             </a>
 
                                             <form action="{{ route('alat-olahraga.destroy', $item->id) }}"
                                                   method="POST"
                                                   class="inline m-0"
-                                                  onsubmit="return confirm('Hapus alat olahraga &quot;{{ $item->nama_alat }}&quot;?');">
+                                                  data-confirm="Hapus alat olahraga &quot;{{ $item->nama_alat }}&quot;?"
+                                                  onsubmit="return confirm(this.dataset.confirm);">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit"
-                                                        class="p-1 rounded-md bg-red-50 hover:bg-red-100 text-red-600 transition-colors duration-150 border border-red-200"
+                                                        aria-label="Hapus {{ $item->nama_alat }}"
+                                                        class="inline-flex items-center justify-center min-w-8 min-h-8 p-1.5 rounded-md bg-red-50 hover:bg-red-100 text-red-700 transition-colors duration-150 border border-red-200"
                                                         title="Hapus Alat">
-                                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                                    <span class="material-symbols-outlined text-sm" aria-hidden="true">delete</span>
                                                 </button>
                                             </form>
                                         @endif
@@ -445,8 +437,8 @@
         </div>
 
         <!-- No Results Fallback -->
-        <div id="noSearchResults" class="hidden bg-white rounded-xl border border-[#E2E8F0] p-8 text-center shadow-sm">
-            <span class="material-symbols-outlined text-3xl text-slate-400 mb-1">search_off</span>
+        <div id="noSearchResults" class="hidden bg-white rounded-xl border border-[#E2E8F0] p-8 text-center shadow-sm" role="status">
+            <span class="material-symbols-outlined text-3xl text-slate-400 mb-1" aria-hidden="true">search_off</span>
             <h3 class="text-sm font-bold text-[#1E293B]">Tidak Menemukan Hasil</h3>
             <p class="text-xs text-[#475569] mt-0.5">Silakan gunakan kata kunci lain atau bersihkan filter.</p>
         </div>
@@ -474,18 +466,22 @@
         gridBtn.addEventListener('click', function() {
             gridContainer.classList.remove('hidden');
             tableContainer.classList.add('hidden');
-            gridBtn.classList.add('bg-white', 'text-[#009B5D]', 'font-bold', 'shadow-sm');
+            gridBtn.setAttribute('aria-pressed', 'true');
+            tableBtn.setAttribute('aria-pressed', 'false');
+            gridBtn.classList.add('bg-white', 'text-[#007F4B]', 'font-bold', 'shadow-sm');
             gridBtn.classList.remove('text-[#475569]', 'font-semibold');
-            tableBtn.classList.remove('bg-white', 'text-[#009B5D]', 'font-bold', 'shadow-sm');
+            tableBtn.classList.remove('bg-white', 'text-[#007F4B]', 'font-bold', 'shadow-sm');
             tableBtn.classList.add('text-[#475569]', 'font-semibold');
         });
 
         tableBtn.addEventListener('click', function() {
             tableContainer.classList.remove('hidden');
             gridContainer.classList.add('hidden');
-            tableBtn.classList.add('bg-white', 'text-[#009B5D]', 'font-bold', 'shadow-sm');
+            tableBtn.setAttribute('aria-pressed', 'true');
+            gridBtn.setAttribute('aria-pressed', 'false');
+            tableBtn.classList.add('bg-white', 'text-[#007F4B]', 'font-bold', 'shadow-sm');
             tableBtn.classList.remove('text-[#475569]', 'font-semibold');
-            gridBtn.classList.remove('bg-white', 'text-[#009B5D]', 'font-bold', 'shadow-sm');
+            gridBtn.classList.remove('bg-white', 'text-[#007F4B]', 'font-bold', 'shadow-sm');
             gridBtn.classList.add('text-[#475569]', 'font-semibold');
         });
 
@@ -513,7 +509,7 @@
 
                 const matchesQuery = query === '' || name.includes(query) || sku.includes(query) || cat.includes(query) || cond.includes(query);
                 const matchesCat = selectedCategory === '' || cat === selectedCategory;
-                const matchesCond = selectedCondition === '' || cond.includes(selectedCondition);
+                const matchesCond = selectedCondition === '' || cond === selectedCondition;
 
                 return matchesQuery && matchesCat && matchesCond;
             }
@@ -527,9 +523,14 @@
                 }
             });
 
+            let visibleRowIndex = 1;
             rows.forEach(row => {
                 if (checkMatch(row)) {
                     row.style.display = '';
+                    const indexCell = row.querySelector('td:first-child');
+                    if (indexCell) {
+                        indexCell.textContent = visibleRowIndex++;
+                    }
                 } else {
                     row.style.display = 'none';
                 }
@@ -587,6 +588,7 @@
             const tbody = document.querySelector('#tableContainer tbody');
             if (tbody) {
                 rowArray.sort(compare).forEach(row => tbody.appendChild(row));
+                filterItems();
             }
         }
 
